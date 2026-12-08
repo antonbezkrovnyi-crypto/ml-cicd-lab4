@@ -1,0 +1,11 @@
+name: ci
+on: pull_request
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Збірка Docker-образу
+        run: docker build -t ml-app .
+      - name: Запуск тестів
+        run: docker run --rm ml-app pytest
