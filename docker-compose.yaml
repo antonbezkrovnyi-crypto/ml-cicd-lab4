@@ -3,7 +3,7 @@ services:
     image: gitea/gitea:latest
     container_name: gitea
     environment:
-      - GITEA__webhook__ALLOWED_HOST_LIST=*
+        - GITEA__security__ALLOWED_HOST_LIST=private
     ports: ["3000:3000"]
     volumes: ["gitea-data:/data"]
   jenkins:
